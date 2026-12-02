@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IANN AI Answer Panel</title>
+<style>
+:root{--bg:#090711;--panel:#151126;--panel2:#1d1733;--purple:#9b72ff;--text:#f5f1ff;--muted:#aaa1bd;--line:#30264b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#241448 0,#090711 48%);color:var(--text);font:15px system-ui, sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin:12px 0 22px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#b28aff,#6235c7);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 30px #7d4bba55}
+h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.card{background:linear-gradient(160deg,#19132a,#100d1c);border:1px solid var(--line);border-radius:19px;padding:17px;margin:14px 0;box-shadow:0 14px 35px #0003}
+h2{font-size:16px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 7px}
+textarea,input{width:100%;background:#0c0915;border:1px solid #3a2d59;color:var(--text);border-radius:12px;padding:12px;font:inherit;outline:none}
+textarea{min-height:130px;resize:vertical}textarea:focus,input:focus{border-color:var(--purple)}
+button{border:0;border-radius:12px;padding:12px 15px;font:600 14px system-ui;cursor:pointer}
+.primary{background:linear-gradient(135deg,#a77bff,#7545d5);color:white;width:100%;margin-top:12px}
+.secondary{background:#2a2041;color:#e8dcff;border:1px solid #443361}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.hint{color:var(--muted);font-size:12px;line-height:1.5}
+#preview{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;display:none}
+#answer{white-space:pre-wrap;line-height:1.65;color:#eee8ff}.empty{color:var(--muted)}
+.pill{display:inline-block;background:#2a2041;color:#cbb7ff;border-radius:99px;padding:5px 9px;font-size:11px;margin-bottom:10px}
+footer{text-align:center;color:#817894;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="logo">IA</div>
+    <div><h1>IANN AI ANSWER PANEL</h1><div class="sub">Asisten belajar • CC DEVELOPER</div></div>
+  </header>
+  <section class="card">
+    <span class="pill">STUDY ASSISTANT</span>
+    <h2>Masukkan soal</h2>
+    <label for="question">Tulis atau tempel pertanyaan</label>
+    <textarea id="question" placeholder="Contoh: Jelaskan fungsi jantung dalam sistem peredaran darah..."></textarea>
+    <label for="photo">Atau pilih foto soal</label>
+    <input id="photo" type="file" accept="image/*">
+    <img id="preview" alt="Pratinjau foto soal">
+    <button class="primary" id="makePrompt">BANTU JAWAB SOAL</button>
+    <p class="hint">Panel ini menyiapkan pertanyaan untuk dipelajari bersama AI. Tidak mengakses atau mengendalikan situs Pijar.</p>
+  </section>
+  <section class="card">
+    <h2>Prompt siap pakai</h2>
+    <div id="answer" class="empty">Pertanyaan yang kamu tulis akan dirapikan menjadi prompt belajar di sini.</div>
+    <div class="actions">
+      <button class="secondary" id="copy">Salin prompt</button>
+      <button class="secondary" id="clear">Hapus</button>
+    </div>
+  </section>
+  <footer>IANN AI ANSWER PANEL · Gunakan untuk latihan dan memahami materi.</footer>
+</main>
+<script>
+const q=document.getElementById('question'), photo=document.getElementById('photo');
+const preview=document.getElementById('preview'), answer=document.getElementById('answer');
+let promptText='';
+photo.addEventListener('change',()=>{
+  const f=photo.files&&photo.files[0];
+  if(!f){preview.style.display='none';return;}
+  if(!f.type.startsWith('image/')){alert('Pilih file gambar.');photo.value='';return;}
+  preview.src=URL.createObjectURL(f);preview.style.display='block';
+});
+document.getElementById('makePrompt').addEventListener('click',()=>{
+  const question=q.value.trim();
+  if(!question && !photo.files.length){alert('Tulis soal atau pilih foto terlebih dahulu.');return;}
+  promptText='Bantu saya memahami soal latihan berikut. Berikan jawaban yang tepat, alasan singkat, dan langkah penjelasan dengan bahasa Indonesia yang mudah dipahami. Jika informasi pada soal kurang jelas, tanyakan bagian yang perlu diperjelas.\n\nSoal:\n'+(question||'[Saya akan melampirkan foto soal ini di chat AI.]');
+  answer.textContent=promptText;
+  answer.classList.remove('empty');
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  if(!promptText){alert('Buat prompt terlebih dahulu.');return;}
+  try{await navigator.clipboard.writeText(promptText);alert('Prompt berhasil disalin. Tempelkan di ChatGPT bersama foto jika ada.');}
+  catch(e){alert('Salin teks prompt secara manual.');}
+});
+document.getElementById('clear').addEventListener('click',()=>{
+  q.value='';photo.value='';preview.removeAttribute('src');preview.style.display='none';
+  promptText='';answer.textContent='Pertanyaan yang kamu tulis akan dirapikan menjadi prompt belajar di sini.';answer.classList.add('empty');
+});
+</script>
+</body>
+</html>
