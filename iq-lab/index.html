@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111025">
+<title>IQ LAB — Think Beyond</title>
+<style>
+:root{--bg:#100f22;--glass:rgba(255,255,255,.085);--line:rgba(255,255,255,.16);--muted:#aaa9c4;--text:#f7f5ff;--purple:#a78bfa;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#35245f 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#123e55 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(75px);opacity:.28;pointer-events:none;z-index:-1;animation:float 12s ease-in-out infinite alternate}
+body:before{background:#8b5cf6;top:8%;left:-110px}body:after{background:#06b6d4;right:-110px;bottom:3%;animation-delay:-5s}
+@keyframes float{to{transform:translate(70px,55px) scale(1.22)}}@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.wrap{width:min(940px,calc(100% - 32px));margin:auto;padding:22px 0 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.12em}.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(167,139,250,.65),rgba(103,232,249,.22));border:1px solid var(--line);box-shadow:0 8px 28px #8b5cf633;font-size:20px}.version{font-size:11px;color:#d8d4f6;border:1px solid var(--line);background:var(--glass);padding:7px 10px;border-radius:99px;backdrop-filter:blur(18px)}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:0 18px 55px #0003,inset 0 1px 0 #ffffff12;border-radius:26px}
+.screen{animation:enter .45s ease both}.hero{padding:clamp(25px,6vw,54px);position:relative;overflow:hidden}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(38px,8vw,68px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.gradient{background:linear-gradient(100deg,#fff,#c4b5fd 45%,#67e8f9);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}.hero p{max-width:540px;color:#c5c3d8;line-height:1.7;margin:0 0 26px}.btn{border:0;border-radius:15px;padding:14px 20px;font-size:14px;font-weight:800;color:#17132a;background:linear-gradient(110deg,#c4b5fd,#67e8f9);cursor:pointer;box-shadow:0 8px 25px #8b5cf633;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px #8b5cf655}.btn:active{transform:scale(.98)}.btn.secondary{color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.stat{padding:17px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}.section-title{font-size:17px;margin:26px 0 12px}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cat{padding:17px}.cat .emoji{font-size:23px}.cat b{display:block;margin:10px 0 4px}.cat small{color:var(--muted);line-height:1.5}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:18px}
+.quiz{padding:clamp(20px,5vw,36px)}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px}.progress{height:7px;background:#ffffff14;border-radius:20px;overflow:hidden;margin:15px 0 28px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#67e8f9);border-radius:20px;transition:width .35s}.qtag{color:var(--cyan);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.question{font-size:clamp(22px,4vw,30px);line-height:1.3;margin:12px 0 22px;letter-spacing:-.025em}.visual{font-size:clamp(25px,6vw,42px);letter-spacing:.12em;text-align:center;padding:23px 10px;margin:0 0 20px;border-radius:18px;background:rgba(0,0,0,.16);border:1px solid #ffffff12;line-height:1.6;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{padding:15px;text-align:left;border:1px solid var(--line);border-radius:15px;color:var(--text);background:#ffffff09;font-size:15px;cursor:pointer;transition:.18s}.answer:hover{background:#ffffff17;transform:translateY(-1px)}.answer.selected{border-color:#a78bfa;background:#a78bfa25;box-shadow:0 0 0 2px #a78bfa22}.answer:disabled{cursor:default}.quiz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}.muted{color:var(--muted);font-size:12px}.result{text-align:center;padding:clamp(25px,6vw,48px)}.score{font-size:clamp(58px,12vw,90px);font-weight:900;letter-spacing:-.07em;line-height:1.1;background:linear-gradient(120deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent;margin:18px 0 8px}.result p{color:#c5c3d8;line-height:1.7;max-width:560px;margin:10px auto 24px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.result-grid .stat{background:#ffffff08;border:1px solid var(--line);border-radius:17px}.review{text-align:left;margin-top:20px;padding:18px}.review h3{margin:0 0 10px}.review-item{padding:10px 0;border-top:1px solid #ffffff12;font-size:13px;color:#d8d6e8}.correct{color:#86efac}.wrong{color:#fda4af}.hidden{display:none!important}footer{text-align:center;color:#77758f;font-size:11px;margin-top:25px}
+@media(max-width:620px){.categories{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:19px}.answers{grid-template-columns:1fr}.top{margin-bottom:18px}.hero{border-radius:22px}.quiz-foot{align-items:flex-start;flex-direction:column}.quiz-foot .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">✧</div><span>IQ <span style="color:#b9a7ff">LAB</span></span></div>
+  <div class="version">WEB VERSION · v1.0.0</div>
+</header>
+<main>
+<section id="home" class="screen">
+  <div class="glass hero">
+    <div class="eyebrow">Cognitive playground / 001</div>
+    <h1>Think<br><span class="gradient">Beyond.</span></h1>
+    <p>Asah cara berpikirmu lewat tantangan pola, logika, angka, dan memori. Satu sesi berisi 10 soal dengan hasil instan.</p>
+    <button class="btn" id="startBtn">Mulai tantangan <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="stats">
+    <div class="glass stat"><b>10</b><span>Soal per sesi</span></div>
+    <div class="glass stat"><b>4</b><span>Bidang tantangan</span></div>
+    <div class="glass stat"><b>∞</b><span>Kesempatan latihan</span></div>
+  </div>
+  <h2 class="section-title">Area yang diuji</h2>
+  <div class="categories">
+    <div class="glass cat"><div class="emoji">🔷</div><b>Pola & urutan</b><small>Temukan aturan di balik rangkaian.</small></div>
+    <div class="glass cat"><div class="emoji">🧩</div><b>Logika</b><small>Tarik kesimpulan dari petunjuk.</small></div>
+    <div class="glass cat"><div class="emoji">➗</div><b>Numerik</b><small>Kenali hubungan antarangka.</small></div>
+  </div>
+  <p class="note">Catatan: IQ LAB adalah permainan latihan logika, bukan tes IQ klinis atau alat diagnosis. Skor hanya menggambarkan hasil pada sesi ini.</p>
+</section>
+<section id="quiz" class="screen hidden">
+  <div class="glass quiz">
+    <div class="quiz-head"><span id="counter">PERTANYAAN 1 / 10</span><span id="category">POLA</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="qtag" id="qtag">CHALLENGE 01</div>
+    <h2 class="question" id="question"></h2>
+    <div id="visual" class="visual hidden"></div>
+    <div class="answers" id="answers"></div>
+    <div class="quiz-foot"><span class="muted" id="feedback">Pilih satu jawaban yang paling tepat.</span><button class="btn" id="nextBtn" disabled>Jawab & lanjut →</button></div>
+  </div>
+</section>
+<section id="result" class="screen hidden">
+  <div class="glass result">
+    <div class="eyebrow">Session complete</div>
+    <h1 style="font-size:clamp(30px,6vw,46px);margin:12px 0">Hasil <span class="gradient">tantanganmu</span></h1>
+    <div class="score" id="score">80%</div>
+    <div id="resultTitle" style="font-weight:800;font-size:19px">Pemikir tajam!</div>
+    <p id="resultText"></p>
+    <div class="result-grid">
+      <div class="stat"><b id="correctCount">8/10</b><span>Benar</span></div>
+      <div class="stat"><b id="accuracy">80%</b><span>Akurasi</span></div>
+      <div class="stat"><b id="elapsed">—</b><span>Durasi</span></div>
+    </div>
+    <button class="btn" id="againBtn">Coba lagi ↻</button>
+    <button class="btn secondary" id="homeBtn" style="margin-left:7px">Beranda</button>
+  </div>
+  <div class="glass review" id="review"><h3>Evaluasi jawaban</h3><div id="reviewList"></div></div>
+  <p class="note">Skor ini bukan ukuran IQ resmi. Hasil dapat berubah sesuai jenis soal, pengalaman, dan kondisi saat bermain.</p>
+</section>
+</main>
+<footer>IQ LAB · THINK CLEARLY, THINK DIFFERENTLY · v1.0.0</footer>
+</div>
+<script>
+const questions=[
+ {cat:"POLA",q:"Angka berikutnya dari 3, 6, 12, 24, ... adalah?",v:"3 → 6 → 12 → 24 → ?",a:["36","42","48","54"],c:2,why:"Setiap angka dikalikan 2."},
+ {cat:"NUMERIK",q:"Jika 5 mesin membuat 5 benda dalam 5 menit, berapa menit yang dibutuhkan 100 mesin untuk membuat 100 benda?",v:"5 mesin : 5 benda : 5 menit",a:["5 menit","20 menit","100 menit","500 menit"],c:0,why:"Setiap mesin membuat satu benda dalam 5 menit."},
+ {cat:"LOGIKA",q:"Semua Zor adalah Mip. Semua Mip adalah Lan. Apakah semua Zor pasti Lan?",v:"Zor ⊂ Mip ⊂ Lan",a:["Ya","Tidak","Tidak bisa ditentukan","Hanya sebagian"],c:0,why:"Jika Zor termasuk Mip dan Mip termasuk Lan, Zor juga termasuk Lan."},
+ {cat:"POLA",q:"Huruf apa yang melanjutkan pola ini?",v:"A · C · F · J · O · ?",a:["S","T","U","V"],c:2,why:"Lompatan huruf bertambah: +2, +3, +4, +5, lalu +6. O + 6 = U."},
+ {cat:"NUMERIK",q:"Berapakah hasil dari 2, 6, 12, 20, 30, ...?",v:"2 · 6 · 12 · 20 · 30 · ?",a:["36","40","42","44"],c:2,why:"Pola n × (n+1): 1×2, 2×3, 3×4, dan seterusnya. Berikutnya 6×7 = 42."},
+ {cat:"LOGIKA",q:"Rina lebih tinggi dari Budi. Budi lebih tinggi dari Sari. Siapa yang paling pendek?",v:"Rina > Budi > Sari",a:["Rina","Budi","Sari","Tidak diketahui"],c:2,why:"Urutannya menunjukkan Sari paling pendek."},
+ {cat:"POLA",q:"Pilih pasangan yang paling tepat untuk melanjutkan pola.",v:"▲  ●  ▲  ●  ▲  ?",a:["▲","●","■","◆"],c:1,why:"Bentuk bergantian segitiga dan lingkaran."},
+ {cat:"NUMERIK",q:"Sebuah angka jika dikalikan 3 lalu ditambah 4 menghasilkan 25. Angka itu adalah ...",v:"3 × n + 4 = 25",a:["5","6","7","8"],c:2,why:"3n = 21, sehingga n = 7."},
+ {cat:"LOGIKA",q:"Di dalam kotak ada 4 bola merah dan 4 bola biru. Minimal berapa bola yang perlu diambil tanpa melihat agar pasti mendapat dua bola dengan warna sama?",v:"🔴 🔵  (dua warna)",a:["2","3","4","5"],c:1,why:"Dalam skenario terburuk, dua bola pertama berbeda warna. Bola ketiga pasti cocok dengan salah satunya."},
+ {cat:"MEMORI",q:"Perhatikan urutan angka ini. Angka apa yang berada tepat di tengah?",v:"8  —  3  —  9  —  1  —  6",a:["3","9","1","6"],c:1,why:"Angka ketiga dari lima angka adalah 9."}
+];
+let index=0,selected=null,correct=0,answersLog=[],startTime=0;
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function start(){index=0;correct=0;answersLog=[];startTime=Date.now();show("quiz");renderQuestion();}
+function renderQuestion(){
+ const q=questions[index];selected=null;
+ $("counter").textContent=\`PERTANYAAN \${index+1} / \${questions.length}\`;
+ $("category").textContent=q.cat;$("qtag").textContent=\`CHALLENGE \${String(index+1).padStart(2,"0")}\`;
+ $("question").textContent=q.q;$("visual").textContent=q.v;$("visual").classList.remove("hidden");
+ $("progressBar").style.width=\`\${index/questions.length*100}%\`;
+ $("feedback").textContent="Pilih satu jawaban yang paling tepat.";$("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===questions.length-1?"Lihat hasil →":"Jawab & lanjut →";
+ $("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+".  "+answer;b.addEventListener("click",()=>choose(i,b));$("answers").appendChild(b);});
+}
+function choose(i,button){selected=i;document.querySelectorAll(".answer").forEach(b=>b.classList.remove("selected"));button.classList.add("selected");$("nextBtn").disabled=false;$("feedback").textContent="Jawaban dipilih. Lanjutkan jika sudah yakin.";}
+function next(){if(selected===null)return;const q=questions[index];const isCorrect=selected===q.c;if(isCorrect)correct++;answersLog.push({q,selected,isCorrect});index++;if(index<questions.length)renderQuestion();else finish();}
+function finish(){
+ const pct=Math.round(correct/questions.length*100),secs=Math.round((Date.now()-startTime)/1000);
+ $("progressBar").style.width="100%";$("score").textContent=pct+"%";$("correctCount").textContent=correct+"/"+questions.length;$("accuracy").textContent=pct+"%";$("elapsed").textContent=Math.floor(secs/60)+"m "+String(secs%60).padStart(2,"0")+"s";
+ let title,desc;if(pct>=90){title="Luar biasa!";desc="Kamu berhasil menyelesaikan hampir semua tantangan. Pertahankan rasa ingin tahumu!";}else if(pct>=70){title="Pemikir tajam!";desc="Hasil yang kuat. Kamu sudah menunjukkan kemampuan mengenali pola dan menyusun logika dengan baik.";}else if(pct>=50){title="Terus berkembang!";desc="Fondasinya sudah ada. Coba perhatikan pola dan alasan di balik setiap jawaban.";}else{title="Awal yang bagus!";desc="Setiap tantangan adalah kesempatan belajar. Baca pembahasannya, lalu coba lagi.";}
+ $("resultTitle").textContent=title;$("resultText").textContent=desc;
+ $("reviewList").innerHTML="";answersLog.forEach((r,i)=>{const div=document.createElement("div");div.className="review-item";const chosen=r.q.a[r.selected],right=r.q.a[r.q.c];div.innerHTML=\`<b>\${i+1}. \${r.q.cat}</b> — <span class="\${r.isCorrect?"correct":"wrong"}">\${r.isCorrect?"Benar":"Belum tepat"}</span><br><span style="color:#c5c3d8">Jawabanmu: \${escapeHTML(chosen)}\${r.isCorrect?"":\` · Jawaban tepat: \${escapeHTML(right)}\`}</span><br><span style="color:#aaa9c4">\${escapeHTML(r.q.why)}</span>\`;$("reviewList").appendChild(div);});
+ show("result");
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);$("againBtn").addEventListener("click",start);$("homeBtn").addEventListener("click",()=>show("home"));
+</script>
+</body>
+</html>
