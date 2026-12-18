@@ -17,6 +17,22 @@ main{width:min(1120px,calc(100% - 32px));margin:auto;padding:34px 0 60px}header{
 .liquid-btn{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;color:white;border:1px solid #ffffff75;border-radius:16px;padding:13px 19px;font-weight:650;font-size:12px;background:linear-gradient(145deg,#ffffff45,#ffffff0c 55%,#b9c9ff22);backdrop-filter:blur(calc(var(--blur)*.8)) saturate(180%);-webkit-backdrop-filter:blur(calc(var(--blur)*.8)) saturate(180%);box-shadow:inset 0 1px 1px #fff9,0 8px 24px #080c2455,0 0 20px #a9bcff25;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}.liquid-btn:before{content:"";position:absolute;inset:-60% -30%;z-index:-1;background:linear-gradient(110deg,transparent 35%,#ffffff8c 48%,transparent 60%);transform:translateX(-70%) rotate(12deg);transition:transform .65s}.liquid-btn:hover:before{transform:translateX(70%) rotate(12deg)}.liquid-btn:hover{transform:translateY(-3px);border-color:#ffffffc9;box-shadow:inset 0 1px 1px #fff,0 12px 30px #080c2470,0 0 28px #a9bcff55}.liquid-btn:active{transform:scale(.94);transition-duration:.08s}.primary{background:linear-gradient(135deg,#c5d0ff75,#8f9cff35 60%,#e7baff35)}.round{width:48px;height:48px;padding:0;border-radius:50%;font-size:18px}
 .status{display:flex;gap:8px;align-items:center;color:#c8d0ef;font-size:10px;z-index:2}.dot{width:6px;height:6px;border-radius:50%;background:#9fffd5;box-shadow:0 0 12px #9fffd5}.controls{padding:21px}.controls h2{font-size:14px;margin:0 0 5px}.controls>p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 20px}.control{margin:17px 0;position:relative;z-index:1}.control label{display:flex;justify-content:space-between;font-size:11px;color:#e7eaff;margin-bottom:9px}.control output{color:#bdc9ff;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#c0caff;cursor:pointer}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}.preset{border:1px solid #ffffff36;background:#ffffff10;color:#e5e9ff;padding:8px 10px;border-radius:12px;font-size:10px;cursor:pointer}.preset:hover{background:#ffffff25}.footer{margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#aeb7d6;font-size:10px;letter-spacing:.08em}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#ffffff25;border:1px solid #ffffff55;backdrop-filter:blur(22px);padding:11px 16px;border-radius:99px;font-size:12px;transition:.3s;box-shadow:0 10px 30px #0005}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){main{padding-top:22px}.layout{grid-template-columns:1fr}.preview{min-height:420px}.demo-stage{min-height:300px}header{margin-bottom:18px}.pill{font-size:9px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Floating glass dock + slide panels */
+body{padding-bottom:105px}
+.glass-dock{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px;border:1px solid #ffffff65;border-radius:24px;background:linear-gradient(145deg,#ffffff38,#ffffff0c);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 14px 45px #05081799,inset 0 1px 1px #ffffff90;max-width:calc(100vw - 24px)}
+.dock-item{min-width:62px;border:0;border-radius:16px;background:transparent;color:#e9edff;padding:9px 12px;font:600 10px system-ui;cursor:pointer;transition:background .25s,transform .25s,color .25s}
+.dock-item .dock-icon{display:block;font-size:18px;line-height:1.2;margin-bottom:3px}
+.dock-item:hover,.dock-item.active{background:#ffffff2b;color:white;transform:translateY(-3px);box-shadow:inset 0 1px 1px #ffffff55,0 5px 16px #0003}
+.dock-overlay{position:fixed;z-index:19;inset:0;background:#070a18a6;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.dock-overlay.open{opacity:1;visibility:visible}
+.dock-sheet{position:fixed;z-index:21;left:50%;bottom:94px;width:min(460px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:22px;border:1px solid #ffffff65;border-radius:26px;background:linear-gradient(145deg,#ffffff38,#ffffff12);backdrop-filter:blur(32px) saturate(170%);-webkit-backdrop-filter:blur(32px) saturate(170%);box-shadow:0 22px 70px #0008,inset 0 1px 1px #ffffff80;transform:translate(-50%,24px) scale(.96);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .25s}
+.dock-sheet.open{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.sheet-head strong{font-size:14px}.sheet-close{border:1px solid #ffffff45;background:#ffffff18;color:white;border-radius:50%;width:32px;height:32px;font-size:17px;cursor:pointer}
+.sheet-copy{color:#d1d8f2;font-size:11px;line-height:1.6;margin:0 0 14px}
+.sheet-presets{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sheet-preset{padding:14px 12px;border:1px solid #ffffff4d;border-radius:16px;background:#ffffff17;color:white;text-align:left;cursor:pointer;transition:transform .2s,background .2s}.sheet-preset:hover{transform:translateY(-3px);background:#ffffff30}.sheet-preset b{display:block;font-size:12px;margin-bottom:4px}.sheet-preset small{color:#d0d8f4;font-size:10px}
+@media(max-width:520px){.glass-dock{bottom:12px;gap:2px;padding:6px;border-radius:21px}.dock-item{min-width:58px;padding:8px 8px;font-size:9px}.dock-item .dock-icon{font-size:17px}.dock-sheet{bottom:84px}}
+
 </style></head>
 <body><div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 <main><header><div class="brand"><div class="logo">✧</div><div><b>IANN GLASS LAB</b><small>LIQUID INTERFACE EXPERIMENT</small></div></div><div class="pill">● VERSION 0.1.0 · BETA</div></header>
@@ -29,6 +45,24 @@ main{width:min(1120px,calc(100% - 32px));margin:auto;padding:34px 0 60px}header{
 <div class="control"><label for="border">Border opacity <output id="borderVal">38%</output></label><input id="border" type="range" min="5" max="100" value="38"></div>
 <div class="presets"><button class="preset" data-preset="soft">Soft Glass</button><button class="preset" data-preset="crystal">Crystal</button><button class="preset" data-preset="frost">Frosted</button><button class="preset" data-preset="dream">Dream</button></div></aside></section>
 <div class="footer"><span>IANN LIQUID GLASS · BETA BUILD</span><span>MADE FOR EXPERIMENTATION</span></div></main><div class="toast" id="toast">Effect activated ✨</div>
+<div class="dock-overlay" id="dockOverlay"></div>
+<section class="dock-sheet" id="presetSheet" aria-hidden="true">
+ <div class="sheet-head"><strong>Choose a glass preset</strong><button class="sheet-close" id="sheetClose" aria-label="Close">×</button></div>
+ <p class="sheet-copy">Pilih suasana kaca. Panel dan tombol akan menyesuaikan secara halus.</p>
+ <div class="sheet-presets">
+  <button class="sheet-preset" data-dock-preset="soft"><b>☁ Soft Glass</b><small>Blur lembut · glow tipis</small></button>
+  <button class="sheet-preset" data-dock-preset="crystal"><b>◇ Crystal</b><small>Jernih · pantulan kuat</small></button>
+  <button class="sheet-preset" data-dock-preset="frost"><b>❄ Frosted</b><small>Blur tebal · frosted</small></button>
+  <button class="sheet-preset" data-dock-preset="dream"><b>✧ Dream</b><small>Glow warna · dreamy</small></button>
+ </div>
+</section>
+<nav class="glass-dock" aria-label="Quick navigation">
+ <button class="dock-item active" data-dock="home"><span class="dock-icon">⌂</span>Home</button>
+ <button class="dock-item" data-dock="controls"><span class="dock-icon">☷</span>Controls</button>
+ <button class="dock-item" data-dock="presets"><span class="dock-icon">✧</span>Presets</button>
+ <button class="dock-item" data-dock="motion"><span class="dock-icon">◌</span>Motion</button>
+</nav>
+
 <script>
 const root=document.documentElement;const controls={blur:{el:document.getElementById('blur'),out:document.getElementById('blurVal'),css:v=>v+'px',var:'--blur'},alpha:{el:document.getElementById('alpha'),out:document.getElementById('alphaVal'),css:v=>(v/100).toFixed(2),var:'--alpha',show:v=>v+'%'},glow:{el:document.getElementById('glow'),out:document.getElementById('glowVal'),css:v=>(v/100).toFixed(2),var:'--glow',show:v=>v+'%'},border:{el:document.getElementById('border'),out:document.getElementById('borderVal'),css:v=>(v/100).toFixed(2),var:'--border',show:v=>v+'%'}};
 function setControl(k,v){const c=controls[k];c.el.value=v;root.style.setProperty(c.var,c.css(v));c.out.textContent=(c.show||c.css)(v)}Object.keys(controls).forEach(k=>controls[k].el.addEventListener('input',e=>setControl(k,e.target.value)));
@@ -38,4 +72,14 @@ document.getElementById('actionBtn').addEventListener('click',()=>{document.getE
 document.getElementById('sparkBtn').addEventListener('click',()=>{document.getElementById('demoOrb').animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.35) rotate(90deg)'},{transform:'scale(1) rotate(180deg)'}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)'});notify('Morph animation triggered')});
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const p={soft:{blur:28,alpha:14,glow:25,border:30},crystal:{blur:12,alpha:28,glow:75,border:75},frost:{blur:46,alpha:25,glow:15,border:48},dream:{blur:34,alpha:20,glow:90,border:55}};Object.entries(p[b.dataset.preset]).forEach(([k,v])=>setControl(k,v));notify(b.textContent+' preset applied')}));
 document.querySelectorAll('.glass,.liquid-btn').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;el.style.backgroundImage='radial-gradient(circle at '+x+'% '+y+'%,rgba(255,255,255,.16),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04))'});el.addEventListener('pointerleave',()=>el.style.backgroundImage='')});
+
+const dockOverlay=document.getElementById('dockOverlay'),presetSheet=document.getElementById('presetSheet');
+function closeDockSheet(){dockOverlay.classList.remove('open');presetSheet.classList.remove('open');presetSheet.setAttribute('aria-hidden','true');document.querySelectorAll('.dock-item').forEach(b=>b.classList.remove('active'))}
+function openPresetSheet(){dockOverlay.classList.add('open');presetSheet.classList.add('open');presetSheet.setAttribute('aria-hidden','false')}
+function activateDock(name){document.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('active',b.dataset.dock===name));if(name==='home'){closeDockSheet();document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'});return}if(name==='controls'){closeDockSheet();document.querySelector('.controls').scrollIntoView({behavior:'smooth',block:'center'});document.querySelector('.controls').animate([{transform:'translateY(18px)',opacity:.65},{transform:'translateY(0)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});return}if(name==='presets'){openPresetSheet();document.querySelector('[data-dock="presets"]').classList.add('active');return}if(name==='motion'){closeDockSheet();document.getElementById('demoOrb').animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.4) rotate(120deg)'},{transform:'scale(1) rotate(240deg)'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'});notify('Motion effect played ✨');document.querySelector('[data-dock="motion"]').classList.add('active')}}
+document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>activateDock(b.dataset.dock)));
+dockOverlay.addEventListener('click',closeDockSheet);document.getElementById('sheetClose').addEventListener('click',closeDockSheet);
+document.querySelectorAll('[data-dock-preset]').forEach(b=>b.addEventListener('click',()=>{const p={soft:{blur:28,alpha:14,glow:25,border:30},crystal:{blur:12,alpha:28,glow:75,border:75},frost:{blur:46,alpha:25,glow:15,border:48},dream:{blur:34,alpha:20,glow:90,border:55}};Object.entries(p[b.dataset.dockPreset]).forEach(([k,v])=>setControl(k,v));closeDockSheet();notify(b.querySelector('b').textContent+' applied')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDockSheet()});
+
 </script></body></html>
