@@ -29,6 +29,10 @@
 .footer{text-align:center;color:#a9a1bc;font-size:11px;margin-top:28px}
 @media(max-width:700px){.wrap{padding-top:20px}.top{margin-bottom:42px}.grid{grid-template-columns:1fr}.stage{min-height:330px;padding:14px}.demo-card{padding:20px}.dock button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.roadmap{margin-top:18px;padding:22px;border-radius:24px;background:linear-gradient(135deg,#ffffff19,#ffffff07);border:1px solid #ffffff30;box-shadow:inset 0 1px #ffffff45,0 18px 55px #0005;backdrop-filter:blur(var(--blur)) saturate(165%);-webkit-backdrop-filter:blur(var(--blur)) saturate(165%)}
+.roadmap-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.roadmap h2{font-size:22px;letter-spacing:-.04em;margin:12px 0 7px}.roadmap p{color:#c4bdd7;font-size:13px;line-height:1.65}.roadmap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.roadmap-item{display:flex;gap:11px;padding:13px;border-radius:15px;background:#ffffff0c;border:1px solid #ffffff18}.roadmap-item b{display:block;font-size:12px;margin-bottom:4px}.roadmap-item small{display:block;color:#c4bdd7;font-size:11px;line-height:1.5}.roadmap-note{font-size:11px!important;color:#ead7a7!important;background:#f0c67410;border-left:2px solid #f0c674;padding:11px 13px;border-radius:0 10px 10px 0;margin-top:16px}.roadmap .tag{font-size:10px;letter-spacing:.12em;color:#d7c8ff;border:1px solid #c4b5fd55;background:#a78bfa19;border-radius:99px;padding:7px 10px}
+@media(max-width:560px){.roadmap-grid{grid-template-columns:1fr}}
 </style></head>
 <body><div class="wall"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div><div class="noise"></div><div class="toast" id="toast">Efek berhasil diubah</div>
 <main class="wrap">
@@ -42,9 +46,24 @@
 <div class="switchrow"><span>Light reflection</span><button class="switch on" id="reflection" aria-label="Toggle light reflection"></button></div>
 <div class="switchrow"><span>Floating animation</span><button class="switch on" id="motion" aria-label="Toggle floating animation"></button></div>
 </section><section class="panel glass"><h3>◈ Motion & interaction</h3><p style="font-size:12px;color:#c7bfd8;line-height:1.7">Liquid Glass bukan sekadar blur. Kesan utamanya datang dari kombinasi material transparan, kontras tepi, pantulan, lapisan cahaya, dan animasi yang responsif.</p><div class="control"><label for="speed">Animation speed <output id="speedVal">1.0×</output></label><input id="speed" type="range" min="0.3" max="2" step="0.1" value="1"></div><button class="btn primary" id="dockToggle" style="width:100%;margin-top:12px">Hide / show dock</button><p class="tiny" style="line-height:1.6;margin-top:16px">Tip: gerakkan kartu, ubah slider, dan tekan ikon dock. Efek paling jelas terlihat di atas latar yang berwarna.</p></section></div>
-<div class="footer">CC DEVELOPER · Experimental visual playground · Not an official OS interface</div>
+
+<section class="roadmap" id="update-center">
+ <div class="roadmap-head"><div class="eyebrow">Chain Chaos · Update Center</div><span class="tag">ROADMAP PREVIEW</span></div>
+ <h2>What's coming next?</h2>
+ <p>Pusat informasi rencana pengembangan Chain Chaos. Kartu ini menyatu dengan playground Liquid Glass, jadi demonstrasi dan pengumuman berada dalam satu halaman.</p>
+ <div class="roadmap-grid">
+  <div class="roadmap-item"><span>✧</span><div><b>Liquid Glass UI</b><small>Panel transparan, blur, pantulan, dan animasi lebih halus.</small></div></div>
+  <div class="roadmap-item"><span>⌘</span><div><b>Control & Personalization</b><small>Pengaturan akun, wallpaper, quick settings, dan pencarian.</small></div></div>
+  <div class="roadmap-item"><span>▦</span><div><b>Widgets & Dynamic Island</b><small>Informasi ringkas dan interaksi yang fleksibel.</small></div></div>
+  <div class="roadmap-item"><span>◎</span><div><b>NPC Warga +62</b><small>Karakter dan interaksi bot yang lebih beragam.</small></div></div>
+  <div class="roadmap-item"><span>◈</span><div><b>Privacy & App Lock</b><small>Konsep privasi dan penguncian akses fitur.</small></div></div>
+ </div>
+ <p class="roadmap-note"><b>Catatan:</b> Ini adalah rencana pengembangan, bukan klaim bahwa fitur-fitur tersebut sudah dirilis. Versi dan jadwal resmi akan diumumkan setelah dikonfirmasi.</p>
+</section>
+
+<div class="footer">CC DEVELOPER · Liquid Glass Playground + Chain Chaos Update Center · Single-page demo</div>
 </main>
-<nav class="dock" id="dock" aria-label="Demo dock"><button class="active" data-name="Home" aria-label="Home">⌂</button><button data-name="Glass" aria-label="Glass">◈</button><button data-name="Motion" aria-label="Motion">✧</button><button data-name="Settings" aria-label="Settings">⚙</button></nav>
+<nav class="dock" id="dock" aria-label="Demo dock"><button class="active" data-name="Home" aria-label="Home">⌂</button><button data-name="Glass" aria-label="Glass">◈</button><button data-name="Motion" aria-label="Motion">✧</button><button data-name="Update" aria-label="Update Center">↗</button></nav>
 <script>
 const $=id=>document.getElementById(id),root=document.documentElement,card=$('demoCard'),toast=$('toast');let toastTimer;
 function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1500)}
@@ -59,5 +78,5 @@ toggle('motion',on=>{document.querySelectorAll('.orb').forEach(o=>o.style.animat
 $('pulse').addEventListener('click',()=>{card.animate([{transform:'scale(1)'},{transform:'scale(1.035) rotate(-.5deg)'},{transform:'scale(1)'}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});notify('Liquid interaction ✦')});
 $('reset').addEventListener('click',()=>{['blur','opacity','round','speed'].forEach((id,i)=>{const v=[24,20,26,1][i];$(id).value=v;$(id).dispatchEvent(new Event('input'))});notify('Glass di-reset')});
 $('dockToggle').addEventListener('click',()=>{$('dock').hidden=!$('dock').hidden;notify($('dock').hidden?'Dock disembunyikan':'Dock ditampilkan')});
-document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('active'));b.classList.add('active');notify(b.dataset.name+' selected')}));
+document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.name==='Update')$('update-center').scrollIntoView({behavior:'smooth'});document.querySelectorAll('.dock button').forEach(x=>x.classList.remove('active'));b.classList.add('active');notify(b.dataset.name+' selected')}));
 </script></body></html>
