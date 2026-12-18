@@ -33,6 +33,34 @@ body{padding-bottom:105px}
 .sheet-presets{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sheet-preset{padding:14px 12px;border:1px solid #ffffff4d;border-radius:16px;background:#ffffff17;color:white;text-align:left;cursor:pointer;transition:transform .2s,background .2s}.sheet-preset:hover{transform:translateY(-3px);background:#ffffff30}.sheet-preset b{display:block;font-size:12px;margin-bottom:4px}.sheet-preset small{color:#d0d8f4;font-size:10px}
 @media(max-width:520px){.glass-dock{bottom:12px;gap:2px;padding:6px;border-radius:21px}.dock-item{min-width:58px;padding:8px 8px;font-size:9px}.dock-item .dock-icon{font-size:17px}.dock-sheet{bottom:84px}}
 
+
+/* v0.3 performance + flexible interaction panel */
+:root{--motion-speed:1}
+.orb,.demo-orb{animation-duration:calc(15s / var(--motion-speed))}
+.demo-orb{animation-duration:calc(7s / var(--motion-speed))}
+.glass,.glass-dock,.dock-sheet{transition-duration:.22s}
+.performance-sheet{position:fixed;z-index:22;left:50%;bottom:94px;width:min(500px,calc(100vw - 28px));max-height:min(72vh,580px);overflow:auto;padding:22px;border:1px solid #ffffff65;border-radius:26px;background:linear-gradient(145deg,#ffffff3b,#ffffff12);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:0 22px 70px #0008,inset 0 1px 1px #ffffff80;transform:translate(-50%,22px) scale(.97);opacity:0;visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .2s}
+.performance-sheet.open{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff20;position:relative;z-index:1}
+.setting-row b{display:block;font-size:12px}.setting-row small{display:block;color:#c6cde7;font-size:10px;margin-top:3px;line-height:1.4}
+.switch{appearance:none;width:42px;height:24px;flex:0 0 auto;border-radius:99px;background:#ffffff30;border:1px solid #ffffff55;position:relative;cursor:pointer;transition:background .2s}
+.switch:before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0005;transition:transform .2s}
+.switch:checked{background:#9baeffaa}.switch:checked:before{transform:translateX(18px)}
+.performance-sheet input[type=range]{width:100%;accent-color:#c4ceff}
+.performance-sheet select{color:#fff;background:#ffffff18;border:1px solid #ffffff45;border-radius:11px;padding:8px 10px;font-size:11px}
+.performance-sheet option{color:#15182b}
+.setting-range{padding:13px 0;position:relative;z-index:1}.setting-range label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:10px}
+.perf-note{font-size:10px;line-height:1.6;color:#c9d1ed;margin:14px 0 0}
+body.performance-lite .ambient{filter:blur(22px)}
+body.performance-lite .orb{animation:none}
+body.performance-lite .glass,body.performance-lite .glass-dock,body.performance-lite .dock-sheet,body.performance-lite .performance-sheet{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);box-shadow:0 8px 24px #05081766}
+body.performance-lite .demo-orb{animation:none}
+body.performance-lite .glass:before{display:none}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.no-shine .liquid-btn:before{display:none}
+body.no-shine .glass,.body.no-shine .glass-dock{box-shadow:0 8px 24px #05081755}
+@media(max-width:520px){.performance-sheet{bottom:84px}.dock-item{min-width:53px}}
+
 </style></head>
 <body><div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 <main><header><div class="brand"><div class="logo">✧</div><div><b>IANN GLASS LAB</b><small>LIQUID INTERFACE EXPERIMENT</small></div></div><div class="pill">● VERSION 0.1.0 · BETA</div></header>
@@ -45,6 +73,19 @@ body{padding-bottom:105px}
 <div class="control"><label for="border">Border opacity <output id="borderVal">38%</output></label><input id="border" type="range" min="5" max="100" value="38"></div>
 <div class="presets"><button class="preset" data-preset="soft">Soft Glass</button><button class="preset" data-preset="crystal">Crystal</button><button class="preset" data-preset="frost">Frosted</button><button class="preset" data-preset="dream">Dream</button></div></aside></section>
 <div class="footer"><span>IANN LIQUID GLASS · BETA BUILD</span><span>MADE FOR EXPERIMENTATION</span></div></main><div class="toast" id="toast">Effect activated ✨</div>
+<section class="performance-sheet" id="performanceSheet" aria-hidden="true">
+ <div class="sheet-head"><strong>Interaction & Performance</strong><button class="sheet-close" id="performanceClose" aria-label="Close">×</button></div>
+ <p class="sheet-copy">Atur efek satu per satu. Mode ringan mengurangi efek visual berat agar lebih nyaman di perangkat mobile.</p>
+ <div class="setting-row"><div><b>Ambient background</b><small>Animasi blob warna di latar.</small></div><input class="switch" id="ambientToggle" type="checkbox" checked></div>
+ <div class="setting-row"><div><b>Orb morph animation</b><small>Bentuk kaca bergerak organik.</small></div><input class="switch" id="morphToggle" type="checkbox" checked></div>
+ <div class="setting-row"><div><b>Pointer light</b><small>Efek pantulan mengikuti sentuhan/kursor.</small></div><input class="switch" id="shineToggle" type="checkbox" checked></div>
+ <div class="setting-row"><div><b>Performance mode</b><small>Blur dan bayangan lebih ringan, animasi latar dimatikan.</small></div><input class="switch" id="liteToggle" type="checkbox"></div>
+ <div class="setting-row"><div><b>Reduced motion</b><small>Mematikan gerakan dekoratif.</small></div><input class="switch" id="motionToggle" type="checkbox"></div>
+ <div class="setting-range"><label for="speedRange"><span>Animation speed</span><output id="speedValue">1.0×</output></label><input id="speedRange" type="range" min=".5" max="1.8" step=".1" value="1"></div>
+ <div class="setting-row"><div><b>Visual quality</b><small>Pilih kualitas efek kaca.</small></div><select id="qualitySelect"><option value="balanced">Balanced</option><option value="lite">Lite</option><option value="full">Full</option></select></div>
+ <p class="perf-note">Catatan: pengaturan ini mengurangi beban efek visual, tetapi FPS aktual tetap bergantung pada browser, perangkat, suhu, dan halaman lain yang berjalan.</p>
+</section>
+
 <div class="dock-overlay" id="dockOverlay"></div>
 <section class="dock-sheet" id="presetSheet" aria-hidden="true">
  <div class="sheet-head"><strong>Choose a glass preset</strong><button class="sheet-close" id="sheetClose" aria-label="Close">×</button></div>
@@ -61,6 +102,7 @@ body{padding-bottom:105px}
  <button class="dock-item" data-dock="controls"><span class="dock-icon">☷</span>Controls</button>
  <button class="dock-item" data-dock="presets"><span class="dock-icon">✧</span>Presets</button>
  <button class="dock-item" data-dock="motion"><span class="dock-icon">◌</span>Motion</button>
+ <button class="dock-item" data-dock="lab"><span class="dock-icon">⚙</span>Lab</button>
 </nav>
 
 <script>
@@ -76,10 +118,25 @@ document.querySelectorAll('.glass,.liquid-btn').forEach(el=>{el.addEventListener
 const dockOverlay=document.getElementById('dockOverlay'),presetSheet=document.getElementById('presetSheet');
 function closeDockSheet(){dockOverlay.classList.remove('open');presetSheet.classList.remove('open');presetSheet.setAttribute('aria-hidden','true');document.querySelectorAll('.dock-item').forEach(b=>b.classList.remove('active'))}
 function openPresetSheet(){dockOverlay.classList.add('open');presetSheet.classList.add('open');presetSheet.setAttribute('aria-hidden','false')}
-function activateDock(name){document.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('active',b.dataset.dock===name));if(name==='home'){closeDockSheet();document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'});return}if(name==='controls'){closeDockSheet();document.querySelector('.controls').scrollIntoView({behavior:'smooth',block:'center'});document.querySelector('.controls').animate([{transform:'translateY(18px)',opacity:.65},{transform:'translateY(0)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});return}if(name==='presets'){openPresetSheet();document.querySelector('[data-dock="presets"]').classList.add('active');return}if(name==='motion'){closeDockSheet();document.getElementById('demoOrb').animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.4) rotate(120deg)'},{transform:'scale(1) rotate(240deg)'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'});notify('Motion effect played ✨');document.querySelector('[data-dock="motion"]').classList.add('active')}}
+function activateDock(name){document.querySelectorAll('.dock-item').forEach(b=>b.classList.toggle('active',b.dataset.dock===name));if(name==='home'){closeDockSheet();document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'});return}if(name==='controls'){closeDockSheet();document.querySelector('.controls').scrollIntoView({behavior:'smooth',block:'center'});document.querySelector('.controls').animate([{transform:'translateY(18px)',opacity:.65},{transform:'translateY(0)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});return}if(name==='presets'){openPresetSheet();document.querySelector('[data-dock="presets"]').classList.add('active');return}if(name==='lab'){openPerformance();return}if(name==='motion'){closeDockSheet();document.getElementById('demoOrb').animate([{transform:'scale(1) rotate(0)'},{transform:'scale(1.4) rotate(120deg)'},{transform:'scale(1) rotate(240deg)'}],{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'});notify('Motion effect played ✨');document.querySelector('[data-dock="motion"]').classList.add('active')}}
 document.querySelectorAll('.dock-item').forEach(b=>b.addEventListener('click',()=>activateDock(b.dataset.dock)));
 dockOverlay.addEventListener('click',closeDockSheet);document.getElementById('sheetClose').addEventListener('click',closeDockSheet);
 document.querySelectorAll('[data-dock-preset]').forEach(b=>b.addEventListener('click',()=>{const p={soft:{blur:28,alpha:14,glow:25,border:30},crystal:{blur:12,alpha:28,glow:75,border:75},frost:{blur:46,alpha:25,glow:15,border:48},dream:{blur:34,alpha:20,glow:90,border:55}};Object.entries(p[b.dataset.dockPreset]).forEach(([k,v])=>setControl(k,v));closeDockSheet();notify(b.querySelector('b').textContent+' applied')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDockSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDockSheet();closePerformance()}});
+
+
+const performanceSheet=document.getElementById('performanceSheet');
+function closePerformance(){performanceSheet.classList.remove('open');performanceSheet.setAttribute('aria-hidden','true');dockOverlay.classList.remove('open');document.querySelectorAll('.dock-item').forEach(b=>b.classList.remove('active'))}
+function openPerformance(){closeDockSheet();dockOverlay.classList.add('open');performanceSheet.classList.add('open');performanceSheet.setAttribute('aria-hidden','false');document.querySelector('[data-dock="lab"]').classList.add('active')}
+document.getElementById('performanceClose').addEventListener('click',closePerformance);
+dockOverlay.addEventListener('click',()=>{closeDockSheet();closePerformance()});
+const ambientToggle=document.getElementById('ambientToggle'),morphToggle=document.getElementById('morphToggle'),shineToggle=document.getElementById('shineToggle'),liteToggle=document.getElementById('liteToggle'),motionToggle=document.getElementById('motionToggle');
+ambientToggle.addEventListener('change',()=>{document.querySelector('.ambient').style.display=ambientToggle.checked?'block':'none';notify('Ambient '+(ambientToggle.checked?'on':'off'))});
+morphToggle.addEventListener('change',()=>{document.getElementById('demoOrb').style.animation=morphToggle.checked?'':'none';notify('Orb animation '+(morphToggle.checked?'on':'off'))});
+shineToggle.addEventListener('change',()=>{document.body.classList.toggle('no-shine',!shineToggle.checked);notify('Pointer light '+(shineToggle.checked?'on':'off'))});
+liteToggle.addEventListener('change',()=>{document.body.classList.toggle('performance-lite',liteToggle.checked);if(liteToggle.checked){ambientToggle.checked=false;ambientToggle.dispatchEvent(new Event('change'));morphToggle.checked=false;morphToggle.dispatchEvent(new Event('change'))}notify('Performance mode '+(liteToggle.checked?'on':'off'))});
+motionToggle.addEventListener('change',()=>{document.body.classList.toggle('no-motion',motionToggle.checked);notify('Reduced motion '+(motionToggle.checked?'on':'off'))});
+document.getElementById('speedRange').addEventListener('input',e=>{root.style.setProperty('--motion-speed',e.target.value);document.getElementById('speedValue').textContent=Number(e.target.value).toFixed(1)+'×'});
+document.getElementById('qualitySelect').addEventListener('change',e=>{const lite=e.target.value==='lite',full=e.target.value==='full';document.body.classList.toggle('performance-lite',lite);root.style.setProperty('--blur',lite?'10px':full?'32px':'22px');notify('Quality: '+e.target.options[e.target.selectedIndex].text)});
 
 </script></body></html>
