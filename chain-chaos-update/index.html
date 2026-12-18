@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>Chain Chaos — Update Notice</title>
+<style>
+:root{color-scheme:dark;--glass:rgba(255,255,255,.085);--line:rgba(255,255,255,.16);--muted:#b9b3ca;--purple:#a78bfa;--cyan:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(ellipse at 15% 15%,#49307b 0,transparent 38%),radial-gradient(ellipse at 85% 85%,#173d63 0,transparent 38%),#0b0914}
+.wrap{width:min(100%,540px)}.card{position:relative;overflow:hidden;padding:26px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);box-shadow:0 24px 80px #0008,inset 0 1px 0 #ffffff26}
+.card:before{content:"";position:absolute;width:220px;height:220px;right:-100px;top:-120px;border-radius:50%;background:#a78bfa55;filter:blur(35px);pointer-events:none}
+.top,.versionline,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:12px;letter-spacing:.2em;font-weight:800;color:#e9ddff}.status{font-size:10px;font-weight:800;letter-spacing:.12em;padding:7px 10px;border:1px solid #c4b5fd55;border-radius:99px;color:#ddd1ff;background:#a78bfa19}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:24px 0 10px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 22px}.versionline{justify-content:flex-start;color:#d8ccff;font-size:12px;margin-bottom:18px}.dot{width:6px;height:6px;border-radius:50%;background:var(--purple);box-shadow:0 0 14px var(--purple)}
+.section{font-size:11px;letter-spacing:.16em;color:#bdb2d5;font-weight:800;margin:20px 0 10px}.items{display:grid;gap:9px}.item{display:flex;gap:12px;padding:13px;border:1px solid #ffffff12;border-radius:16px;background:#ffffff08}.ico{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#a78bfa20;color:#d8ccff}.item strong{display:block;font-size:13px;margin:1px 0 4px}.item small{display:block;color:var(--muted);font-size:11px;line-height:1.5}.note{margin-top:18px;padding:12px 14px;border-left:2px solid #f0c674;border-radius:0 12px 12px 0;background:#f0c67410;color:#e9d7aa;font-size:11px;line-height:1.55}.actions{margin-top:22px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:0 17px;border-radius:14px;text-decoration:none;font-size:12px;font-weight:800;transition:transform .2s,background .2s}.btn:active{transform:scale(.97)}.primary{color:#171025;background:linear-gradient(120deg,#c4b5fd,#93c5fd);box-shadow:0 8px 28px #8b5cf633}.secondary{color:#e8e1f7;border:1px solid var(--line);background:#ffffff09}.foot{text-align:center;color:#8e879e;font-size:10px;margin-top:16px}
+@media(max-width:420px){.card{padding:21px;border-radius:23px}.actions{flex-direction:column}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card" aria-labelledby="title">
+<div class="top"><div class="brand">CC DEVELOPER · CHAIN CHAOS</div><span class="status">ROADMAP</span></div>
+<div class="versionline"><span class="dot"></span><span>UPDATE NOTICE · DEVELOPMENT PREVIEW</span></div>
+<h1 id="title">Ada sesuatu yang baru di Chain Chaos.</h1>
+<p class="sub">Pusat pemberitahuan untuk rencana pengembangan berikutnya. Simak arah fitur yang sedang disiapkan.</p>
+<div class="section">RENCANA PEMBARUAN</div>
+<div class="items">
+<div class="item"><span class="ico">✧</span><div><strong>Liquid Glass UI</strong><small>Penyegaran tampilan dengan panel transparan, blur, dan animasi yang lebih halus.</small></div></div>
+<div class="item"><span class="ico">⌘</span><div><strong>Control & Personalization</strong><small>Rencana pengaturan akun, wallpaper, quick settings, pencarian, dan command palette.</small></div></div>
+<div class="item"><span class="ico">▦</span><div><strong>Widgets & Dynamic Island</strong><small>Eksplorasi elemen informasi ringkas dan interaksi yang lebih fleksibel.</small></div></div>
+<div class="item"><span class="ico">◎</span><div><strong>NPC Warga +62</strong><small>Pengembangan karakter dan interaksi bot yang lebih beragam di dalam dunia game.</small></div></div>
+<div class="item"><span class="ico">◈</span><div><strong>Privacy & App Lock</strong><small>Konsep pengaturan privasi dan penguncian akses untuk fitur tertentu.</small></div></div>
+</div>
+<div class="note"><strong>Catatan:</strong> Ini adalah daftar rencana pengembangan, bukan klaim bahwa semua fitur sudah dirilis. Versi dan jadwal rilis resmi akan diumumkan setelah dikonfirmasi.</div>
+<div class="actions">
+<a class="btn primary" href="https://raw.githubusercontent.com/iannoneonly-code/chain-chaos/main/update.json" target="_blank" rel="noopener">Cek info update ↗</a>
+<a class="btn secondary" href="https://github.com/iannoneonly-code/chain-chaos" target="_blank" rel="noopener">Repository ↗</a>
+</div>
+</article>
+<div class="foot">CHAIN CHAOS · UPDATE CENTER · CC DEVELOPER</div>
+</main>
+</body>
+</html>
