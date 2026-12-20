@@ -1,77 +1,90 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090e">
-<title>IMOS PIXEL LAB — v0.1</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090e"><title>IMOS PIXEL LAB — v1.0</title>
 <style>
-:root{color-scheme:dark;--bg:#08090e;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#9b9cab;--accent:#b8a7ff;--cyan:#8edcff}
+:root{color-scheme:dark;--bg:#08090e;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--muted:#9999aa;--accent:#b9a7ff;--cyan:#8edcff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -8%,#30234c 0,transparent 38%),radial-gradient(ellipse at 100% 28%,#152b3c 0,transparent 35%),var(--bg);color:#f7f7fb;font:14px system-ui,-apple-system,Segoe UI,sans-serif}
-button,input{font:inherit}button{color:inherit}.app{width:min(100%,980px);margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px calc(34px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 22px}.brand{font-size:20px;font-weight:850;letter-spacing:1.7px}.brand span{color:var(--accent)}.version,.pill{font-size:10px;color:#d4d0e5;border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:var(--panel);backdrop-filter:blur(18px)}
-.hero{padding:20px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(130deg,rgba(184,167,255,.15),rgba(255,255,255,.035) 58%,rgba(95,194,240,.09));backdrop-filter:blur(24px);box-shadow:0 20px 65px #0006;animation:rise .55s ease both}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:750}.hero h1{font-size:clamp(25px,7vw,38px);margin:8px 0 5px;letter-spacing:-1.2px}.hero p{color:#aaaabb;line-height:1.55;margin:0}
-.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(255px,.8fr);gap:14px;margin-top:15px}.glass{border:1px solid var(--line);border-radius:23px;background:rgba(255,255,255,.055);backdrop-filter:blur(22px);box-shadow:0 14px 45px #0003}.preview{padding:12px;min-width:0}.preview-head{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 10px}.muted{color:var(--muted);font-size:11px}.stage{min-height:260px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border-radius:16px;border:1px dashed #ffffff25;background-color:#101117;background-image:linear-gradient(45deg,#ffffff08 25%,transparent 25%),linear-gradient(-45deg,#ffffff08 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff08 75%),linear-gradient(-45deg,transparent 75%,#ffffff08 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}.stage canvas{display:block;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain}.empty{text-align:center;padding:25px;color:#a7a6b7}.empty .symbol{font-size:40px;margin-bottom:8px}.empty strong{display:block;color:#eee;font-size:14px}.empty p{font-size:11px;line-height:1.5}.controls{padding:16px;display:flex;flex-direction:column;gap:14px}.section-title{font-size:13px;font-weight:750}.control-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:#d9d7e4;font-size:12px}.control-label output{color:var(--cyan);font-weight:750;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--accent)}.hint{font-size:10px;color:var(--muted);line-height:1.5}.btn{border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.075);padding:11px 13px;font-weight:650;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.35;cursor:not-allowed}.primary{background:linear-gradient(120deg,#9b83f2,#6d83d9);border-color:#bcaeff55;color:white;box-shadow:0 8px 25px #7c65d533}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.upload{display:flex;justify-content:center;align-items:center;gap:8px;width:100%}.file{display:none}.toggle{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#ddd}.toggle input{width:18px;height:18px;accent-color:#a894ff}.divider{height:1px;background:var(--line)}.footer{text-align:center;color:#777789;font-size:10px;margin-top:18px}
-@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@media(max-width:700px){.workspace{grid-template-columns:1fr}.stage{min-height:220px;aspect-ratio:1.15}.controls{gap:13px}.hero{padding:18px}.preview{padding:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main class="app">
-<header><div class="brand">IMOS <span>PIXEL LAB</span></div><div class="version">PHOTO EDITOR · v0.1</div></header>
-<section class="hero"><div class="eyebrow">CREATIVE IMAGE STUDIO</div><h1>Make it pixel.</h1><p>Ubah foto biasa menjadi karya pixel-art. Atur ukuran blok, lihat hasilnya langsung, lalu ekspor ke perangkatmu.</p></section>
-<div class="workspace">
+button,input,select{font:inherit}button{color:inherit}.app{width:min(1120px,100%);margin:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 18px}.brand{font-size:20px;font-weight:850;letter-spacing:1.5px}.brand span{color:var(--accent)}.pill{font-size:10px;color:#d4d0e5;border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:var(--panel);backdrop-filter:blur(18px)}
+.hero{padding:19px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,rgba(184,167,255,.15),rgba(255,255,255,.035) 58%,rgba(95,194,240,.09));backdrop-filter:blur(24px);box-shadow:0 20px 65px #0006;animation:rise .5s ease both}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:750}.hero h1{font-size:clamp(25px,6vw,36px);margin:7px 0 4px;letter-spacing:-1px}.hero p{color:#aaaabb;line-height:1.5;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:13px;margin-top:14px}.glass{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.055);backdrop-filter:blur(22px);box-shadow:0 14px 45px #0003;min-width:0}.preview{padding:11px}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px 10px}.small{font-size:11px;color:var(--muted)}.stage{min-height:290px;aspect-ratio:4/3;display:grid;place-items:center;overflow:auto;border-radius:15px;border:1px dashed #ffffff25;background-color:#101117;background-image:linear-gradient(45deg,#ffffff08 25%,transparent 25%),linear-gradient(-45deg,#ffffff08 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff08 75%),linear-gradient(-45deg,transparent 75%,#ffffff08 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;touch-action:pan-x pan-y}
+.canvaswrap{position:relative;display:inline-block;line-height:0;transform-origin:center;transition:transform .18s}.canvaswrap canvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain;touch-action:none}.empty{text-align:center;padding:25px;color:#a7a6b7;line-height:1.5}.empty b{display:block;color:#eee}.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.btn{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.075);padding:9px 11px;font-size:12px;font-weight:650;cursor:pointer;transition:transform .18s,background .18s}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.35;cursor:not-allowed}.primary{background:linear-gradient(120deg,#9b83f2,#6d83d9);border-color:#bcaeff55;color:white}.active{border-color:#b9a7ff;background:#9b83f233}.file{display:none}.controls{padding:14px;display:flex;flex-direction:column;gap:13px}.sect{font-size:12px;font-weight:800;letter-spacing:.5px}.field{display:grid;gap:7px}.lab{display:flex;justify-content:space-between;gap:8px;color:#dedce8;font-size:11px}.lab output{color:var(--cyan);font-weight:750;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--accent)}select{width:100%;padding:10px;border-radius:11px;border:1px solid var(--line);background:#171722;color:#eee}.divider{height:1px;background:var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hint{font-size:10px;color:var(--muted);line-height:1.5}.toggle{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#ddd}.toggle input{width:17px;height:17px;accent-color:#a894ff}.footer{text-align:center;color:#777789;font-size:10px;margin-top:17px}.notice{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#252338ed;border:1px solid #ffffff25;padding:10px 15px;border-radius:99px;font-size:11px;transition:.25s;z-index:5}.notice.show{opacity:1;transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:760px){.layout{grid-template-columns:1fr}.stage{min-height:225px;aspect-ratio:1.15}.controls{gap:12px}.hero{padding:17px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main class="app">
+<header><div class="brand">IMOS <span>PIXEL LAB</span></div><div class="pill">FULL RELEASE · v1.0</div></header>
+<section class="hero"><div class="eyebrow">CREATIVE IMAGE STUDIO</div><h1>Make it pixel.</h1><p>Pixelate, stylize, and tune your photos in one pocket-sized studio. Your images stay on your device.</p></section>
+<div class="layout">
 <section class="glass preview">
-<div class="preview-head"><strong class="section-title">Canvas preview</strong><span class="pill" id="status">READY</span></div>
-<div class="stage" id="stage"><div class="empty" id="empty"><div class="symbol">▦</div><strong>Belum ada foto</strong><p>Upload gambar dari galeri untuk mulai mengedit.</p></div><canvas id="canvas" hidden></canvas></div>
-<div class="btnrow" style="margin-top:10px"><button class="btn" id="undo" disabled>↶ Undo</button><button class="btn" id="redo" disabled>↷ Redo</button></div>
+<div class="bar"><b class="sect">CANVAS PREVIEW</b><span class="pill" id="status">READY</span></div>
+<div class="stage" id="stage"><div class="empty" id="empty"><div style="font-size:42px">▦</div><b>Mulai dari sebuah foto</b><span class="small">Pilih gambar dari galeri atau tarik file ke area ini.</span></div><div class="canvaswrap" id="wrap" hidden><canvas id="canvas"></canvas></div></div>
+<div class="toolbar"><button class="btn" id="undo" disabled>↶ Undo</button><button class="btn" id="redo" disabled>↷ Redo</button><button class="btn" id="compare" disabled>◐ Original</button><button class="btn" id="zoomOut" disabled>−</button><button class="btn" id="zoomIn" disabled>＋</button><button class="btn" id="zoomReset" disabled>100%</button></div>
+<div class="toolbar"><label class="btn primary" for="file">＋ Import photo</label><input class="file" id="file" type="file" accept="image/*"><button class="btn primary" id="export" disabled>↓ Export PNG</button></div>
 </section>
 <aside class="glass controls">
-<div class="section-title">TOOLS & ADJUSTMENTS</div>
-<label class="btn primary upload" for="file">＋ Pilih foto dari galeri</label><input class="file" id="file" type="file" accept="image/*">
-<div><div class="control-label"><label for="size">Pixel size</label><output id="sizeOut">12 px</output></div><input id="size" type="range" min="2" max="60" value="12"><div class="hint">Semakin besar nilai, semakin terlihat efek pixel-nya.</div></div>
-<div class="divider"></div>
-<div><div class="control-label"><label for="intensity">Pixel intensity</label><output id="intensityOut">100%</output></div><input id="intensity" type="range" min="10" max="100" value="100"></div>
+<div class="sect">PIXEL ENGINE</div>
+<div class="field"><div class="lab"><label for="preset">Quick preset</label><span class="small">one tap style</span></div><select id="preset"><option value="custom">Custom settings</option><option value="retro">Retro 8-bit</option><option value="gameboy">Game Boy</option><option value="cyber">Cyber pop</option><option value="soft">Soft mosaic</option><option value="mono">Mono print</option></select></div>
+<div class="field"><div class="lab"><label for="size">Pixel size</label><output id="sizeOut">12 px</output></div><input id="size" type="range" min="2" max="64" value="12"></div>
+<div class="field"><div class="lab"><label for="colors">Color palette</label><output id="colorsOut">64 colors</output></div><input id="colors" type="range" min="4" max="128" step="4" value="64"></div>
+<div class="field"><div class="lab"><label for="dither">Dither strength</label><output id="ditherOut">0%</output></div><input id="dither" type="range" min="0" max="100" value="0"></div>
+<div class="divider"></div><div class="sect">COLOR STUDIO</div>
+<div class="field"><div class="lab"><label for="brightness">Brightness</label><output id="brightnessOut">100%</output></div><input id="brightness" type="range" min="50" max="160" value="100"></div>
+<div class="field"><div class="lab"><label for="contrast">Contrast</label><output id="contrastOut">100%</output></div><input id="contrast" type="range" min="50" max="180" value="100"></div>
+<div class="field"><div class="lab"><label for="saturation">Saturation</label><output id="saturationOut">100%</output></div><input id="saturation" type="range" min="0" max="200" value="100"></div>
+<div class="divider"></div><div class="sect">LOCAL PIXEL BRUSH</div>
+<div class="field"><div class="lab"><label for="brush">Brush size</label><output id="brushOut">42 px</output></div><input id="brush" type="range" min="10" max="140" value="42"></div>
+<div class="two"><button class="btn" id="brushMode" disabled>◉ Brush: OFF</button><button class="btn" id="clearBrush" disabled>Clear brush</button></div>
+<div class="hint">Aktifkan brush lalu usap area foto yang ingin diberi efek pixel. Sentuhan dan mouse didukung.</div>
 <div class="divider"></div>
 <label class="toggle"><span>Show pixel grid</span><input id="grid" type="checkbox"></label>
-<label class="toggle"><span>Keep original ratio</span><input id="ratio" type="checkbox" checked></label>
-<div class="btnrow"><button class="btn" id="reset" disabled>Reset</button><button class="btn" id="clear" disabled>Clear</button></div>
-<button class="btn primary" id="download" disabled>↓ Export PNG</button>
-<div class="hint">Privasi: foto diproses langsung di browser pada perangkatmu. Gambar tidak diunggah ke server.</div>
-</aside>
-</div>
-<div class="footer">IMOS PIXEL LAB · MADE FOR CREATIVITY · 2026</div>
-</main>
+<label class="toggle"><span>Mirror original preview</span><input id="mirror" type="checkbox"></label>
+<div class="two"><button class="btn" id="reset" disabled>Reset all</button><button class="btn" id="clear" disabled>Clear photo</button></div>
+<div class="hint">Pemrosesan berjalan lokal di browser. Foto tidak dikirim ke server atau disimpan online.</div>
+</aside></div><div class="footer">IMOS PIXEL LAB v1.0 · LOCAL PHOTO PROCESSING · 2026</div></main><div class="notice" id="notice"></div>
 <script>
-(()=> {
-const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
-const work=document.createElement('canvas'),wctx=work.getContext('2d');
-let image=null,original=null,history=[],future=[],busy=false;
-function say(t){$('status').textContent=t}
-function snapshot(){if(!image)return;history.push(canvas.toDataURL('image/png'));if(history.length>20)history.shift();future=[];buttons()}
-function buttons(){$('undo').disabled=!history.length;$('redo').disabled=!future.length;$('reset').disabled=!image;$('clear').disabled=!image;$('download').disabled=!image}
-function draw(){
- if(!image)return;const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
- const max=1800,scale=Math.min(1,max/Math.max(iw,ih));canvas.width=Math.max(1,Math.round(iw*scale));canvas.height=Math.max(1,Math.round(ih*scale));
- const size=Number($('size').value),intensity=Number($('intensity').value)/100;
- const sw=Math.max(1,Math.ceil(canvas.width/size)),sh=Math.max(1,Math.ceil(canvas.height/size));
- work.width=sw;work.height=sh;wctx.imageSmoothingEnabled=true;wctx.clearRect(0,0,sw,sh);wctx.drawImage(image,0,0,sw,sh);
- ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(work,0,0,sw,sh,0,0,canvas.width,canvas.height);
- if(intensity<1){const temp=document.createElement('canvas');temp.width=canvas.width;temp.height=canvas.height;temp.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);ctx.globalAlpha=1-intensity;ctx.imageSmoothingEnabled=true;ctx.drawImage(temp,0,0);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false}
- if($('grid').checked&&size>=4){ctx.save();ctx.strokeStyle='rgba(255,255,255,.19)';ctx.lineWidth=1;for(let x=0;x<canvas.width;x+=size){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,canvas.height);ctx.stroke()}for(let y=0;y<canvas.height;y+=size){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(canvas.width,y+.5);ctx.stroke()}ctx.restore()}
- canvas.hidden=false;$('empty').hidden=true;say('EDITING');buttons();
-}
-function loadFile(file){if(!file||!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{image=img;original=img;history=[];future=[];draw();URL.revokeObjectURL(url)};img.onerror=()=>{say('LOAD ERROR');URL.revokeObjectURL(url)};img.src=url}
-$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
-['size','intensity','grid'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='size')$('sizeOut').textContent=$('size').value+' px';if(id==='intensity')$('intensityOut').textContent=$('intensity').value+'%';draw()}));
-$('undo').onclick=()=>{if(!history.length)return;future.push(canvas.toDataURL());const src=history.pop();restore(src);buttons()};
-$('redo').onclick=()=>{if(!future.length)return;history.push(canvas.toDataURL());restore(future.pop());buttons()};
-function restore(src){const im=new Image();im.onload=()=>{canvas.width=im.width;canvas.height=im.height;ctx.drawImage(im,0,0);canvas.hidden=false;$('empty').hidden=true;say('EDITED')};im.src=src}
-$('reset').onclick=()=>{if(!original)return;snapshot();$('size').value=12;$('sizeOut').textContent='12 px';$('intensity').value=100;$('intensityOut').textContent='100%';$('grid').checked=false;draw()};
-$('clear').onclick=()=>{image=null;original=null;history=[];future=[];canvas.hidden=true;$('empty').hidden=false;$('file').value='';say('READY');buttons()};
-$('download').onclick=()=>{if(!image)return;const a=document.createElement('a');a.download='imos-pixel-lab.png';a.href=canvas.toDataURL('image/png');a.click();say('EXPORTED')};
-const stage=$('stage');stage.addEventListener('dragover',e=>{e.preventDefault();stage.style.borderColor='#b8a7ff'});stage.addEventListener('dragleave',()=>stage.style.borderColor='');stage.addEventListener('drop',e=>{e.preventDefault();stage.style.borderColor='';loadFile(e.dataTransfer.files[0])});
-buttons();
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),wrap=$('wrap'),stage=$('stage');
+let img=null,baseData=null,history=[],future=[],zoom=1,brushOn=false,strokes=[],drawing=false,lastPoint=null,showOriginal=false,toastTimer;
+const ids=['size','colors','dither','brightness','contrast','saturation','brush'];
+const defaults={size:12,colors:64,dither:0,brightness:100,contrast:100,saturation:100,brush:42};
+const presets={retro:{size:16,colors:16,dither:18,brightness:100,contrast:120,saturation:110},gameboy:{size:14,colors:4,dither:24,brightness:105,contrast:125,saturation:0},cyber:{size:9,colors:32,dither:8,brightness:110,contrast:135,saturation:155},soft:{size:7,colors:96,dither:0,brightness:105,contrast:95,saturation:90},mono:{size:13,colors:8,dither:30,brightness:105,contrast:140,saturation:0}};
+function notify(t){const n=$('notice');n.textContent=t;n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),1800)}
+function status(t){$('status').textContent=t}
+function hasImage(){return !!baseData}
+function updateButtons(){['undo','redo'].forEach(id=>$(id).disabled=id==='undo'?!history.length:!future.length);['export','compare','zoomIn','zoomOut','zoomReset','reset','clear','brushMode','clearBrush'].forEach(id=>$(id).disabled=!hasImage())}
+function readSettings(){return Object.fromEntries(ids.map(id=>[id,Number($(id).value)]))}
+function syncLabels(){ids.forEach(id=>{const suffix=id==='size'||id==='brush'?' px':id==='colors'?' colors':'%';$(id+'Out').textContent=$(id).value+suffix})}
+function capture(){if(!hasImage())return;history.push(JSON.stringify({settings:readSettings(),strokes:strokes}));if(history.length>30)history.shift();future=[];updateButtons()}
+function applyState(s){const x=JSON.parse(s);ids.forEach(id=>$(id).value=x.settings[id]);strokes=x.strokes||[];syncLabels();render()}
+function undo(){if(!history.length)return;future.push(JSON.stringify({settings:readSettings(),strokes}));applyState(history.pop());updateButtons()}
+function redo(){if(!future.length)return;history.push(JSON.stringify({settings:readSettings(),strokes}));applyState(future.pop());updateButtons()}
+function load(file){if(!file||!file.type.startsWith('image/'))return notify('Pilih file gambar yang valid.');const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const scale=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight));canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));const temp=document.createElement('canvas');temp.width=canvas.width;temp.height=canvas.height;temp.getContext('2d').drawImage(im,0,0,temp.width,temp.height);baseData=temp.getContext('2d').getImageData(0,0,temp.width,temp.height);img=im;strokes=[];history=[];future=[];$('empty').hidden=true;wrap.hidden=false;zoom=1;setZoom();render();updateButtons();status('EDITING');URL.revokeObjectURL(u);notify('Foto berhasil dimuat')};im.onerror=()=>{URL.revokeObjectURL(u);notify('Gagal membuka foto')};im.src=u}
+function quantize(v,levels){return Math.round(v/255*(levels-1))*255/(levels-1)}
+function render(){if(!hasImage())return;const W=canvas.width,H=canvas.height,s=readSettings(),step=Math.max(1,s.size),sw=Math.max(1,Math.ceil(W/step)),sh=Math.max(1,Math.ceil(H/step));const small=document.createElement('canvas');small.width=sw;small.height=sh;const sc=small.getContext('2d',{willReadFrequently:true});const source=document.createElement('canvas');source.width=W;source.height=H;source.getContext('2d').putImageData(baseData,0,0);sc.filter='brightness('+s.brightness+'%) contrast('+s.contrast+'%) saturate('+s.saturation+'%)';sc.drawImage(source,0,0,sw,sh);sc.filter='none';const data=sc.getImageData(0,0,sw,sh),levels=Math.max(2,Math.round(Math.cbrt(s.colors)));const bayer=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],amp=s.dither/100*34;for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const i=(y*sw+x)*4,off=((bayer[y%4][x%4]/15)-.5)*amp;for(let c=0;c<3;c++)data.data[i+c]=quantize(Math.max(0,Math.min(255,data.data[i+c]+off)),levels)}sc.putImageData(data,0,0);
+const out=document.createElement('canvas');out.width=W;out.height=H;const oc=out.getContext('2d');oc.imageSmoothingEnabled=false;oc.drawImage(small,0,0,W,H);
+if(strokes.length){const mask=document.createElement('canvas');mask.width=W;mask.height=H;const mc=mask.getContext('2d');mc.fillStyle='white';mc.lineCap='round';mc.lineJoin='round';for(const st of strokes){mc.lineWidth=st.size;mc.beginPath();st.points.forEach((p,i)=>i?mc.lineTo(p.x,p.y):mc.moveTo(p.x,p.y));if(st.points.length===1)mc.lineTo(st.points[0].x+.01,st.points[0].y+.01);mc.stroke()}const original=document.createElement('canvas');original.width=W;original.height=H;original.getContext('2d').putImageData(baseData,0,0);const merged=document.createElement('canvas');merged.width=W;merged.height=H;const gc=merged.getContext('2d');gc.drawImage(original,0,0);gc.save();gc.globalCompositeOperation='source-over';gc.drawImage(out,0,0);gc.globalCompositeOperation='destination-in';gc.drawImage(mask,0,0);gc.restore();gc.globalCompositeOperation='destination-over';gc.drawImage(original,0,0);oc.clearRect(0,0,W,H);oc.drawImage(merged,0,0)}
+ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=false;ctx.drawImage(showOriginal?source:out,0,0);if($('grid').checked&&!showOriginal&&step>=3){ctx.save();ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1;for(let x=0;x<W;x+=step){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke()}for(let y=0;y<H;y+=step){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke()}ctx.restore()}status(showOriginal?'ORIGINAL':'EDITING')}
+function setZoom(){wrap.style.transform='scale('+zoom+')';$('zoomReset').textContent=Math.round(zoom*100)+'%'}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height}}
+function begin(e){if(!brushOn||!hasImage()||showOriginal)return;e.preventDefault();drawing=true;canvas.setPointerCapture?.(e.pointerId);lastPoint=point(e);capture();strokes.push({size:Number($('brush').value),points:[lastPoint]});render()}
+function move(e){if(!drawing||!lastPoint)return;e.preventDefault();const p=point(e),st=strokes[strokes.length-1];st.points.push(p);lastPoint=p;render()}
+function end(){drawing=false;lastPoint=null;updateButtons()}
+canvas.addEventListener('pointerdown',begin);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
+$('file').addEventListener('change',e=>load(e.target.files[0]));
+ids.forEach(id=>$(id).addEventListener('input',()=>{syncLabels();if(id!=='brush'){$('preset').value='custom';render()}}));
+$('preset').addEventListener('change',()=>{const p=presets[$('preset').value];if(!p)return;capture();Object.entries(p).forEach(([k,v])=>$(k).value=v);syncLabels();render();notify('Preset applied')});
+$('grid').addEventListener('change',render);
+$('undo').onclick=undo;$('redo').onclick=redo;
+$('compare').onclick=()=>{showOriginal=!showOriginal;$('compare').classList.toggle('active',showOriginal);$('compare').textContent=showOriginal?'◐ Edited':'◐ Original';render()};
+$('zoomIn').onclick=()=>{zoom=Math.min(3,zoom+.2);setZoom()};$('zoomOut').onclick=()=>{zoom=Math.max(.4,zoom-.2);setZoom()};$('zoomReset').onclick=()=>{zoom=1;setZoom()};
+$('brushMode').onclick=()=>{brushOn=!brushOn;$('brushMode').textContent=brushOn?'◉ Brush: ON':'◉ Brush: OFF';$('brushMode').classList.toggle('active',brushOn);canvas.style.cursor=brushOn?'crosshair':'default';notify(brushOn?'Brush aktif: usap foto':'Brush nonaktif')};
+$('clearBrush').onclick=()=>{if(!strokes.length)return;capture();strokes=[];render();notify('Brush cleared')};
+$('reset').onclick=()=>{if(!hasImage())return;capture();Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('preset').value='custom';$('grid').checked=false;strokes=[];showOriginal=false;$('compare').classList.remove('active');$('compare').textContent='◐ Original';syncLabels();render();notify('Settings reset')};
+$('clear').onclick=()=>{img=null;baseData=null;strokes=[];history=[];future=[];canvas.width=1;canvas.height=1;wrap.hidden=true;$('empty').hidden=false;$('file').value='';showOriginal=false;status('READY');updateButtons()};
+$('export').onclick=()=>{if(!hasImage())return;const old=showOriginal;showOriginal=false;render();const a=document.createElement('a');a.download='imos-pixel-lab-v1.png';a.href=canvas.toDataURL('image/png');a.click();showOriginal=old;render();notify('PNG exported')};
+stage.addEventListener('dragover',e=>{e.preventDefault();stage.style.borderColor='#b9a7ff'});stage.addEventListener('dragleave',()=>stage.style.borderColor='');stage.addEventListener('drop',e=>{e.preventDefault();stage.style.borderColor='';load(e.dataTransfer.files[0])});
+syncLabels();setZoom();updateButtons();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
