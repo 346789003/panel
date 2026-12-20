@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090e">
+<title>IMOS VAULT — v0.1</title>
+<style>
+:root{color-scheme:dark;--bg:#08090e;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#9b9cab;--accent:#c4b5fd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#29213f 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#172336 0,transparent 34%),var(--bg);color:#f7f7fb;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}.app{max-width:960px;margin:auto;padding:22px 17px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 26px}.brand{font-size:25px;font-weight:800;letter-spacing:2px}.brand span{color:var(--accent)}.version{font-size:11px;color:#c7c5d5;border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:var(--panel)}
+.hero{border:1px solid var(--line);border-radius:26px;padding:23px;background:linear-gradient(135deg,rgba(196,181,253,.16),rgba(255,255,255,.045) 55%,rgba(105,160,220,.1));backdrop-filter:blur(22px);box-shadow:0 18px 60px #0005}
+.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(26px,6vw,40px);margin:8px 0}.hero p{color:#b9b8c6;margin:0;max-width:560px;line-height:1.55}.stats{display:flex;gap:24px;margin-top:22px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.btn{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.09);color:#fff;cursor:pointer;transition:.2s}.btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}.btn.primary{background:#c4b5fd;color:#171321;border-color:transparent;font-weight:750}.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.toolbar h2{font-size:19px;margin:0}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:#c8c7d1;border-radius:99px;padding:8px 13px;cursor:pointer}.tab.active{background:#c4b5fd;color:#171321;border-color:transparent;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.item{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#171821;aspect-ratio:1/1.08;cursor:pointer}.item img,.item video{width:100%;height:100%;object-fit:cover;display:block}.item .type{position:absolute;left:9px;top:9px;padding:5px 8px;border-radius:99px;background:#08090dbb;font-size:10px}.item .fav{position:absolute;right:8px;top:7px;border:0;background:#08090dbb;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer}.item .name{position:absolute;bottom:0;left:0;right:0;padding:22px 9px 9px;background:linear-gradient(transparent,#000c);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{border:1px dashed #ffffff30;border-radius:20px;padding:40px 18px;text-align:center;color:var(--muted)}.empty .symbol{font-size:35px;margin-bottom:8px}.empty strong{display:block;color:#eee;margin-bottom:5px}
+.note{margin-top:22px;color:#858595;font-size:12px;line-height:1.5}
+input[type=file]{display:none}
+.viewer{position:fixed;inset:0;background:#000d;backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.viewer.open{display:flex}.viewbox{width:min(900px,100%);max-height:92vh;background:#151620;border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:10px}.viewmedia{min-height:0;max-height:75vh;display:flex;justify-content:center}.viewmedia img,.viewmedia video{max-width:100%;max-height:75vh;object-fit:contain;border-radius:12px}.viewfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.viewfoot span{color:#ddd;font-size:13px;overflow-wrap:anywhere}.close{margin-left:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#252535;border:1px solid var(--line);padding:11px 16px;border-radius:99px;z-index:10;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.app{padding-top:32px}.hero{padding:32px}.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand">IMOS <span>VAULT</span></div><div class="version">LOCAL STORAGE · v0.1</div></header>
+  <section class="hero">
+    <div class="eyebrow">YOUR PRIVATE MEDIA SPACE</div>
+    <h1>Simpan momen.<br>Dengan caramu.</h1>
+    <p>Galeri pribadi untuk foto dan video. Media disimpan di browser pada perangkat ini, bukan diunggah ke server.</p>
+    <div class="stats"><div class="stat"><strong id="photoCount">0</strong><small>Photos</small></div><div class="stat"><strong id="videoCount">0</strong><small>Videos</small></div><div class="stat"><strong id="totalCount">0</strong><small>Total media</small></div></div>
+  </section>
+  <div class="actions">
+    <button class="btn primary" id="addBtn">＋ Tambah media</button>
+    <button class="btn" id="refreshBtn">↻ Refresh</button>
+    <input id="fileInput" type="file" accept="image/*,video/*" multiple>
+  </div>
+  <section>
+    <div class="toolbar"><h2>My Collection</h2><div class="tabs">
+      <button class="tab active" data-filter="all">All</button><button class="tab" data-filter="image">Photos</button><button class="tab" data-filter="video">Videos</button><button class="tab" data-filter="fav">♥ Favorites</button>
+    </div></div>
+    <div id="gallery" class="grid"></div>
+  </section>
+  <p class="note">IMOS VAULT v0.1 · Data tersimpan di penyimpanan browser perangkat ini. Jangan hapus data situs/browser sebelum membuat cadangan, karena media lokal dapat ikut terhapus.</p>
+</main>
+<div class="viewer" id="viewer"><div class="viewbox"><div class="viewmedia" id="viewmedia"></div><div class="viewfoot"><span id="viewname"></span><button class="btn" id="deleteBtn">Hapus</button><button class="btn close" id="closeBtn">Tutup ✕</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DB_NAME='imos-vault-db', STORE='media';let db,items=[],filter='all',activeId=null;
+const $=s=>document.querySelector(s);
+function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const st=d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});st.createIndex('createdAt','createdAt')}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function allMedia(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function saveMedia(record){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function updateMedia(record){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function removeMedia(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function formatSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB'}
+function render(){const photos=items.filter(x=>x.type==='image').length,videos=items.filter(x=>x.type==='video').length;$('#photoCount').textContent=photos;$('#videoCount').textContent=videos;$('#totalCount').textContent=items.length;
+const shown=items.filter(x=>filter==='all'||(filter==='fav'?x.favorite:x.type===filter)).sort((a,b)=>b.createdAt-a.createdAt);const g=$('#gallery');g.innerHTML='';
+if(!shown.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="symbol">▧</div><strong>${items.length?'Belum ada media di kategori ini':'Vault kamu masih kosong'}</strong><span>${items.length?'Coba kategori lain.':'Tambahkan foto atau video pertamamu.'}</span></div>`;return}
+shown.forEach(item=>{const card=document.createElement('article');card.className='item';card.title=item.name;const url=URL.createObjectURL(item.blob);let media;if(item.type==='image'){media=document.createElement('img');media.src=url;media.alt=item.name}else{media=document.createElement('video');media.src=url;media.muted=true;media.playsInline=true;media.preload='metadata'}card.append(media);const type=document.createElement('span');type.className='type';type.textContent=item.type==='image'?'PHOTO':'VIDEO';const fav=document.createElement('button');fav.className='fav';fav.textContent=item.favorite?'♥':'♡';fav.setAttribute('aria-label','Toggle favorite');fav.onclick=async e=>{e.stopPropagation();item.favorite=!item.favorite;await updateMedia(item);await load()};const name=document.createElement('div');name.className='name';name.textContent=item.name+' · '+formatSize(item.blob.size);card.append(type,fav,name);card.onclick=()=>openViewer(item);g.append(card)})}
+async function load(){items=await allMedia();render()}
+function openViewer(item){activeId=item.id;$('#viewmedia').innerHTML='';const url=URL.createObjectURL(item.blob);let el;if(item.type==='image'){el=document.createElement('img');el.src=url;el.alt=item.name}else{el=document.createElement('video');el.src=url;el.controls=true;el.autoplay=true;el.playsInline=true}$('#viewmedia').append(el);$('#viewname').textContent=item.name+' · '+formatSize(item.blob.size);$('#viewer').classList.add('open')}
+function closeViewer(){$('#viewer').classList.remove('open');$('#viewmedia').innerHTML='';activeId=null}
+$('#addBtn').onclick=()=>$('#fileInput').click();$('#refreshBtn').onclick=()=>load();$('#fileInput').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;let added=0;for(const file of files){if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))continue;try{await saveMedia({name:file.name,type:file.type.startsWith('image/')?'image':'video',blob:file,favorite:false,createdAt:Date.now()});added++}catch(err){notify('Penyimpanan penuh atau tidak tersedia.');break}}e.target.value='';await load();notify(added?added+' media berhasil disimpan':'Tidak ada media yang ditambahkan')};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()});
+$('#closeBtn').onclick=closeViewer;$('#viewer').onclick=e=>{if(e.target===$('#viewer'))closeViewer()};$('#deleteBtn').onclick=async()=>{if(activeId===null)return;if(!confirm('Hapus media ini dari IMOS VAULT?'))return;await removeMedia(activeId);closeViewer();await load();notify('Media dihapus')};
+(async()=>{try{db=await openDB();await load()}catch(e){$('#gallery').innerHTML='<div class="empty" style="grid-column:1/-1"><strong>Penyimpanan tidak tersedia</strong>Browser ini tidak mengizinkan IndexedDB.</div>'}})();
+</script>
+</body>
+</html>
